@@ -21,5 +21,4 @@ class Tile(GameObject):
         raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
 
     def on_collide(self, ball: "Ball") -> None:
-        """Tidak melakukan apa-apa."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Tidak melakukan apa-apa: tabrakan Tile ditangani move_and_collide()."""

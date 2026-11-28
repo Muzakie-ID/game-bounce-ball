@@ -296,7 +296,8 @@ class Ball(GameObject):
     def apply_powerup(self, kind: str) -> None: ... # "jump" -> jump_boost_timer = POWERUP_DURATION; "life" -> add_life(); emit("powerup")
     def reset_for_level(self, start: tuple[float, float]) -> None: ...
         # level baru: pindah ke start, spawn_point = start, rings_collected = 0,
-        # reached_exit = False, vx = vy = 0. Nyawa dan skor TIDAK direset.
+        # reached_exit = False, vx = vy = 0, jump_boost_timer = 0.
+        # Nyawa dan skor TIDAK direset.
     def emit(self, event_name: str) -> None: ...   # simpan nama kejadian (untuk suara)
     def pop_events(self) -> list[str]: ...         # kembalikan semua kejadian lalu kosongkan daftarnya
 ```
@@ -594,3 +595,4 @@ pytest              # menjalankan semua test
 |---|---|---|
 | 1.0 | 2026-11-28 | Versi awal |
 | 1.1 | 2026-11-28 | §5, §9.3, §9.5, §9.8: pintu keluar hanya berlaku selama bola menyentuhnya (`Game` mereset `reached_exit` setiap frame); suara `exit` diputar `Game` saat level selesai, bukan lewat `emit()`. §5, §9.8: tabel perpindahan state; "Ulangi" = permainan baru dari level 1. §7: `CLAUDE.md`, `.cursor/`, `assets/CREDITS.md`, serta `AGENTS.md`/`CLAUDE.md` di tiap folder masuk struktur dan tabel kepemilikan |
+| 1.2 | 2026-11-28 | §9.3: `reset_for_level()` juga mengembalikan `jump_boost_timer = 0`, supaya efek lompat tinggi tidak terbawa ke level berikutnya (temuan Tim Aset & Dokumen saat membuat UML) |

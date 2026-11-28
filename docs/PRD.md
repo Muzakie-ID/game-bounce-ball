@@ -75,8 +75,9 @@ pytest==8.3.3
 - Kena **duri** atau **musuh**: nyawa berkurang 1, lalu bola muncul lagi di **checkpoint terakhir** (atau posisi awal level kalau belum ada checkpoint).
 - Jatuh ke bawah peta: sama seperti kena duri.
 - Nyawa habis: **Game Over**.
+- Di layar Game Over, **Ulangi** memulai permainan baru dari **level 1** dengan **3 nyawa dan skor 0**.
 - Ambil **cincin**: skor +100.
-- **Pintu keluar** hanya menyelesaikan level kalau **semua cincin di level itu sudah diambil**.
+- **Pintu keluar** hanya menyelesaikan level kalau **semua cincin di level itu sudah diambil**. Kalau cincin belum lengkap, menyentuh pintu tidak berpengaruh apa-apa: pemain harus kembali ke pintu setelah semua cincin terkumpul.
 - Power-up **lompat tinggi** (`J`): kekuatan lompat ×1.4 selama 5 detik.
 - Power-up **nyawa** (`L`): nyawa +1.
 - Semua level selesai: layar **Menang**.
@@ -112,6 +113,8 @@ bounce-ball/
 ├── requirements.txt             # Koordinator
 ├── README.md                    # Aset & Dokumen
 ├── AGENTS.md                    # Koordinator (aturan untuk AI)
+├── CLAUDE.md                    # Koordinator (aturan untuk Claude Code)
+├── .cursor/                     # Koordinator (aturan untuk Cursor)
 ├── .github/                     # Koordinator (template Issue/PR, instruksi Copilot)
 ├── docs/
 │   ├── PRD.md                   # Koordinator
@@ -119,6 +122,7 @@ bounce-ball/
 │   ├── tim/                     # Koordinator (instruksi tiap kelompok)
 │   └── laporan/                 # Aset & Dokumen
 ├── assets/                      # Aset & Dokumen
+│   ├── CREDITS.md               # sumber dan lisensi aset
 │   ├── images/
 │   └── sounds/
 ├── game/
@@ -160,10 +164,12 @@ bounce-ball/
     └── test_*.py
 ```
 
+Selain itu, setiap folder kelompok (`assets/`, `docs/`, `game/core/`, `game/objects/`, `game/level/`, `game/ui/`, `tests/`) berisi `AGENTS.md` dan `CLAUDE.md`, yaitu aturan AI untuk folder itu. File ini **milik Koordinator**, bukan milik kelompok pemilik folder.
+
 | Kelompok | Jumlah | Boleh mengubah |
 |---|---|---|
-| 1 · Koordinator | 2 | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/` |
-| 2 · Aset & Dokumen | 3 | `assets/`, `docs/UML.md`, `docs/laporan/`, `README.md` |
+| 1 · Koordinator | 2 | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`, `AGENTS.md` dan `CLAUDE.md` di semua folder |
+| 2 · Aset & Dokumen | 3 | `assets/` (termasuk `CREDITS.md`), `docs/UML.md`, `docs/laporan/`, `README.md` |
 | 3 · Core & Physics | 4 | `game/config.py`, `game/game.py`, `game/core/` |
 | 4a · Objek & Rintangan | 4 | `game/objects/` |
 | 4b · Level & Kamera | 4 | `game/level/` |
@@ -295,7 +301,8 @@ class Ball(GameObject):
     def pop_events(self) -> list[str]: ...         # kembalikan semua kejadian lalu kosongkan daftarnya
 ```
 
-Nama kejadian yang dipakai `emit()`: `"jump"`, `"hurt"`, `"ring"`, `"checkpoint"`, `"powerup"`, `"exit"`.
+Nama kejadian yang dipakai `emit()`: `"jump"`, `"hurt"`, `"ring"`, `"checkpoint"`, `"powerup"`.
+Suara `exit` **tidak** lewat `emit()`: `Game` memutarnya langsung saat level selesai (§9.8).
 Nama ini **sama dengan nama file suara** di `assets/sounds/`.
 
 ### 9.4 `game/core/physics.py` — Core
@@ -319,7 +326,7 @@ Semua class di bawah adalah turunan `GameObject`.
 | `Enemy` | `enemy.py` | `E` | `ball.take_damage()` | Mondar-mandir horizontal sejauh `distance` |
 | `FlyingEnemy(Enemy)` | `enemy.py` | `F` | (warisan dari `Enemy`) | Override `update()`: gerak naik-turun |
 | `PowerUp` | `powerup.py` | `J` / `L` | `ball.apply_powerup(self.kind)`, lalu `self.active = False` | `kind` = `"jump"` atau `"life"` |
-| `ExitDoor` | `exit_door.py` | `X` | `ball.reached_exit = True`; `ball.emit("exit")` | |
+| `ExitDoor` | `exit_door.py` | `X` | `ball.reached_exit = True` | Tidak memanggil `emit()`. `Game` mereset `reached_exit` setiap frame (§9.8), jadi nilainya hanya `True` selama bola menyentuh pintu |
 
 Konstruktor:
 
@@ -418,6 +425,25 @@ class Game:
 
 State: `"menu"`, `"playing"`, `"paused"`, `"game_over"`, `"win"`.
 
+Perpindahan state:
+
+| State | Hasil `handle_event()` / kejadian | Pindah ke |
+|---|---|---|
+| `"menu"` | `"start"` | permainan baru → `"playing"` |
+| `"menu"` | `"quit"` | keluar dari game |
+| `"playing"` | tombol Esc | `"paused"` |
+| `"playing"` | `ball.is_dead` | `"game_over"` |
+| `"playing"` | level terakhir selesai | `"win"` |
+| `"paused"` | `"resume"` | `"playing"` |
+| `"paused"` | `"menu"` | `"menu"` |
+| `"game_over"` | `"retry"` | permainan baru → `"playing"` |
+| `"game_over"` | `"menu"` | `"menu"` |
+| `"win"` | `"menu"` | `"menu"` |
+
+**Permainan baru** = muat level pertama dari `get_level_files()` dan buat `Ball` baru di `level.ball_start` (nyawa `START_LIVES`, skor 0). "Ulangi" dan "Mulai" melakukan hal yang sama.
+
+Sebelum masuk `"game_over"` atau `"win"`, panggil `save.update_high_score(ball.score)`; hasilnya dipakai untuk `new_record` di `WinScreen`.
+
 Urutan dalam satu frame saat `"playing"`:
 
 ```
@@ -426,12 +452,15 @@ Urutan dalam satu frame saat `"playing"`:
 3. ball.update(dt)
 4. move_and_collide(ball, level.tiles, dt)
 5. level.update(dt)
-6. untuk setiap obj di level.objects yang active dan bertabrakan dengan ball -> obj.on_collide(ball)
-7. kalau ball.rect.top > level.height -> ball.take_damage()
-8. untuk setiap nama di ball.pop_events() -> audio.play_sound(nama)
-9. camera.update(ball.rect)
-10. ball.is_dead -> "game_over"; level.is_complete(ball) -> level berikutnya atau "win"
-11. Gambar: background, level.draw(), ball.draw(), hud.draw()
+6. ball.reached_exit = False   (pintu hanya berlaku selama bola menyentuhnya)
+7. untuk setiap obj di level.objects yang active dan bertabrakan dengan ball -> obj.on_collide(ball)
+8. kalau ball.rect.top > level.height -> ball.take_damage()
+9. untuk setiap nama di ball.pop_events() -> audio.play_sound(nama)
+10. camera.update(ball.rect)
+11. ball.is_dead -> "game_over";
+    level.is_complete(ball) -> audio.play_sound("exit"), lalu level berikutnya
+    (Level baru + ball.reset_for_level(level.ball_start)) atau "win" kalau sudah level terakhir
+12. Gambar: background, level.draw(), ball.draw(), hud.draw()
 ```
 
 `main.py`:
@@ -558,3 +587,10 @@ pip install -r requirements.txt
 python main.py      # menjalankan game
 pytest              # menjalankan semua test
 ```
+
+## 18. Riwayat perubahan
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 1.0 | 2026-11-28 | Versi awal |
+| 1.1 | 2026-11-28 | §5, §9.3, §9.5, §9.8: pintu keluar hanya berlaku selama bola menyentuhnya (`Game` mereset `reached_exit` setiap frame); suara `exit` diputar `Game` saat level selesai, bukan lewat `emit()`. §5, §9.8: tabel perpindahan state; "Ulangi" = permainan baru dari level 1. §7: `CLAUDE.md`, `.cursor/`, `assets/CREDITS.md`, serta `AGENTS.md`/`CLAUDE.md` di tiap folder masuk struktur dan tabel kepemilikan |

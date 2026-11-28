@@ -15,8 +15,8 @@ Kamu membantu mahasiswa **semester 1 UGM** membuat game **Bounce Ball** dengan *
 
 | Kelompok | Instruksi | Boleh mengubah |
 |---|---|---|
-| 1 · Koordinator | `docs/tim/01-koordinator.md` | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/` |
-| 2 · Aset & Dokumen | `docs/tim/02-aset-dokumen.md` | `assets/`, `docs/UML.md`, `docs/laporan/`, `docs/AGENTS.md`, `README.md` |
+| 1 · Koordinator | `docs/tim/01-koordinator.md` | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`, `AGENTS.md` dan `CLAUDE.md` di semua folder |
+| 2 · Aset & Dokumen | `docs/tim/02-aset-dokumen.md` | `assets/`, `docs/UML.md`, `docs/laporan/`, `README.md` |
 | 3 · Core & Physics | `docs/tim/03-core-physics.md` | `game/config.py`, `game/game.py`, `game/core/` |
 | 4a · Objek & Rintangan | `docs/tim/04a-objek.md` | `game/objects/` |
 | 4b · Level & Kamera | `docs/tim/04b-level-kamera.md` | `game/level/` |

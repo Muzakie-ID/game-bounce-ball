@@ -10,7 +10,7 @@
 
 ## File milikmu
 
-`main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`.
+`main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`, serta `AGENTS.md` dan `CLAUDE.md` di semua folder.
 
 Sekali di awal proyek, Koordinator juga membuat **kerangka** file di semua folder (lihat checklist). Setelah itu, folder kelompok lain bukan milikmu lagi.
 

@@ -18,6 +18,7 @@ Kamu **boleh** mengubah:
 Kamu **tidak boleh** mengubah:
 - `docs/PRD.md` (milik Koordinator)
 - `docs/tim/` (instruksi kelompok, milik Koordinator)
+- `docs/AGENTS.md` dan `docs/CLAUDE.md` (aturan AI, milik Koordinator)
 
 ## `docs/UML.md`
 

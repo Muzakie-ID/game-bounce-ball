@@ -27,7 +27,7 @@ Semua class **turunan `GameObject`** dari `game.core.game_object`. Kalau ada per
 | `Enemy(x, y, distance=ENEMY_DISTANCE, speed=ENEMY_SPEED)` | `enemy.py` | `ball.take_damage()` |
 | `FlyingEnemy(Enemy)` | `enemy.py` | warisan dari `Enemy`; override `update()` jadi naik-turun |
 | `PowerUp(x, y, kind)` | `powerup.py` | `ball.apply_powerup(self.kind)`, lalu `self.active = False` |
-| `ExitDoor(x, y)` | `exit_door.py` | `ball.reached_exit = True`; `ball.emit("exit")` |
+| `ExitDoor(x, y)` | `exit_door.py` | `ball.reached_exit = True` (tanpa `emit()`; `Game` mereset nilainya setiap frame) |
 
 Setiap class mengisi atribut class `color` (dari `config.py`) dan `image_name` (lihat PRD §11).
 

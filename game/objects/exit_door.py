@@ -21,5 +21,5 @@ class ExitDoor(GameObject):
         raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.reached_exit = True; ball.emit("exit")."""
+        """ball.reached_exit = True (tanpa emit; Game mereset nilainya setiap frame)."""
         raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")

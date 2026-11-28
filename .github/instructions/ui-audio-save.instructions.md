@@ -60,7 +60,7 @@ class SaveManager:
 - Font: `pygame.font.Font(None, ukuran)`. Tidak perlu file font.
 - Ukuran dan warna diambil dari `config.py` (`SCREEN_WIDTH`, `SCREEN_HEIGHT`, `COLOR_TEXT`, dll.).
 - `AudioManager` memakai `load_sound()` dari `game.core.assets` dan menyimpan suara yang sudah dimuat di dict supaya tidak dimuat ulang. Kalau mixer gagal diinisialisasi, semua method diam saja.
-- Nama suara sama dengan nama kejadian dari `Ball.emit()`: `jump`, `hurt`, `ring`, `checkpoint`, `powerup`, `exit`, plus `game_over`, `win`, dan musik `music`.
+- Nama suara sama dengan nama kejadian dari `Ball.emit()`: `jump`, `hurt`, `ring`, `checkpoint`, `powerup`, plus `exit` (diputar `Game` saat level selesai), `game_over`, `win`, dan musik `music`.
 - `SaveManager` hanya memakai modul `json` dan `os`.
 - HUD hanya **membaca** atribut bola. Jangan pernah mengubah bola dari UI.
 

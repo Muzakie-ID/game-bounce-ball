@@ -45,7 +45,7 @@ Kamu ada di **jalur paling kritis**. Fokus selesaikan target serah terima dulu s
 ### Setelah serah terima
 - [ ] Ganti level uji dengan `Level` asli begitu kelompok Level siap.
 - [ ] Ikuti urutan frame PRD §9.8: panggil `on_collide()` semua objek, cek jatuh dari peta, kirim kejadian ke `AudioManager`.
-- [ ] Atur state: `menu`, `playing`, `paused`, `game_over`, `win`, dan perpindahan level memakai `get_level_files()`.
+- [ ] Atur state: `menu`, `playing`, `paused`, `game_over`, `win`, dan perpindahan level memakai `get_level_files()`, sesuai tabel perpindahan state PRD §9.8.
 - [ ] Saat integrasi, bekerja bersama Koordinator dan kelompok UI untuk menyambungkan menu, HUD, dan layar.
 - [ ] Perbaiki bug berlabel `tim:core`.
 

@@ -37,7 +37,7 @@ Class UI bisa **dibuat lebih awal** karena kontraknya tidak bergantung pada kelo
 - [ ] `MainMenu`: pilihan Mulai dan Keluar, navigasi ↑/↓ dan Enter, tampilkan high score.
 - [ ] `PauseMenu`: Lanjut dan Ke Menu.
 - [ ] `HUD`: nyawa, skor, cincin `diambil/total`, nomor level.
-- [ ] `GameOverScreen`: skor, high score, pilihan Ulangi dan Ke Menu.
+- [ ] `GameOverScreen`: skor, high score, pilihan Ulangi dan Ke Menu (Ulangi = permainan baru dari level 1, PRD §9.8).
 - [ ] `WinScreen`: skor, high score, tulisan "Rekor baru!" kalau `new_record`.
 - [ ] `AudioManager`: putar suara berdasarkan nama, musik latar berulang, file hilang tidak membuat error.
 - [ ] `SaveManager`: baca/tulis `save.json`, file hilang atau rusak tidak membuat error.

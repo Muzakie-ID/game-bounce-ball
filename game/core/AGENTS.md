@@ -54,7 +54,7 @@ Nama kejadian untuk `emit()`: `"jump"`, `"hurt"`, `"ring"`, `"checkpoint"`, `"po
 - `Ball` menyimpan posisi presisi di `self.x` dan `self.y` (float), lalu menyalinnya ke `self.rect` setiap kali berubah.
 - `move_and_collide()` hanya membaca `tile.rect`. Jangan import class `Tile` di sini kecuali untuk type hint (`from __future__ import annotations` atau string).
 - Selama kelompok Objek dan Level belum selesai, `Game` boleh memakai **level uji sementara** (misalnya lantai buatan sendiri dari `GameObject`) di dalam `game.py`. Hapus setelah `Level` asli tersedia.
-- Urutan frame dan perpindahan state di `Game` harus mengikuti PRD §9.8, termasuk langkah 6 (`ball.reached_exit = False` setiap frame) dan "Ulangi" = permainan baru dari level 1.
+- Urutan frame dan perpindahan state di `Game` harus mengikuti PRD §9.8, termasuk langkah 6 (`ball.reached_exit = False` setiap frame) dan "Ulangi" = permainan baru dari level 1. Suara `exit`, `game_over`, `win` dan musik diputar `Game` sesuai tabel suara di PRD §9.8; Esc saat pause = Lanjut.
 
 ## Jangan
 

@@ -25,12 +25,12 @@ Sekali di awal proyek, Koordinator juga membuat **kerangka** file di semua folde
 
 ### Tahap 1 — Menyiapkan proyek
 - [ ] Buat repo GitHub, undang semua 25 anggota.
-- [ ] Taruh semua file dokumen ini di repo (PRD, AGENTS.md, instruksi kelompok, template).
-- [ ] Buat branch `dev` dari `main`.
+- [x] Taruh semua file dokumen ini di repo (PRD, AGENTS.md, instruksi kelompok, template).
+- [x] Buat branch `dev` dari `main`.
 - [ ] Aktifkan proteksi branch `main` dan `dev`: wajib lewat Pull Request, minimal 1 review.
 - [ ] Buat label: `bug`, `tim:koordinator`, `tim:aset`, `tim:core`, `tim:objek`, `tim:level`, `tim:ui`, `tim:qa`, `prioritas:tinggi`, `prioritas:sedang`, `prioritas:rendah`, `perubahan-kontrak`.
-- [ ] Buat **kerangka file** sesuai PRD §7 dan §9: setiap file berisi class dan method dengan docstring dan `pass` / `raise NotImplementedError`, tanpa logika. Kerangka ini membuat kelompok lain bisa `import` sejak hari pertama.
-- [ ] Pastikan `python main.py` dan `pytest` bisa dijalankan tanpa error import.
+- [x] Buat **kerangka file** sesuai PRD §7 dan §9: setiap file berisi class dan method dengan docstring dan `pass` / `raise NotImplementedError`, tanpa logika. Kerangka ini membuat kelompok lain bisa `import` sejak hari pertama.
+- [x] Pastikan `python main.py` dan `pytest` bisa dijalankan tanpa error import.
 - [ ] Buat GitHub Project (papan Kanban): kolom *To do*, *Sedang dikerjakan*, *Review*, *QA*, *Selesai*.
 - [ ] Minta tiap kelompok memilih 1 ketua; catat nama anggota per kelompok di README.
 

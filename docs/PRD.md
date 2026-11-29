@@ -66,14 +66,14 @@ pytest==8.3.3
 |---|---|
 | ← / → atau A / D | Gerak kiri / kanan |
 | Spasi, ↑, atau W | Lompat (hanya saat bola menyentuh lantai) |
-| Esc | Pause |
+| Esc | Pause; saat pause, Esc lagi = Lanjut |
 | Enter | Pilih di menu |
 
 **Aturan**
 
 - Bola mulai dengan **3 nyawa**.
 - Kena **duri** atau **musuh**: nyawa berkurang 1, lalu bola muncul lagi di **checkpoint terakhir** (atau posisi awal level kalau belum ada checkpoint).
-- Jatuh ke bawah peta: sama seperti kena duri.
+- Jatuh ke bawah peta (lewat lubang di baris paling bawah, §10): sama seperti kena duri.
 - Nyawa habis: **Game Over**.
 - Di layar Game Over, **Ulangi** memulai permainan baru dari **level 1** dengan **3 nyawa dan skor 0**.
 - Ambil **cincin**: skor +100.
@@ -108,7 +108,7 @@ pytest==8.3.3
 ## 7. Struktur folder & kepemilikan
 
 ```
-bounce-ball/
+game-bounce-ball/
 ├── main.py                      # Koordinator
 ├── requirements.txt             # Koordinator
 ├── README.md                    # Aset & Dokumen
@@ -386,7 +386,7 @@ class MainMenu:
     def draw(self, surface, high_score: int) -> None: ...
 
 class PauseMenu:
-    def handle_event(self, event) -> str | None: ...  # "resume" | "menu" | None
+    def handle_event(self, event) -> str | None: ...  # "resume" (pilihan Lanjut atau tombol Esc) | "menu" | None
     def draw(self, surface) -> None: ...
 
 class HUD:
@@ -435,7 +435,7 @@ Perpindahan state:
 | `"playing"` | tombol Esc | `"paused"` |
 | `"playing"` | `ball.is_dead` | `"game_over"` |
 | `"playing"` | level terakhir selesai | `"win"` |
-| `"paused"` | `"resume"` | `"playing"` |
+| `"paused"` | `"resume"` (Lanjut atau Esc) | `"playing"` |
 | `"paused"` | `"menu"` | `"menu"` |
 | `"game_over"` | `"retry"` | permainan baru → `"playing"` |
 | `"game_over"` | `"menu"` | `"menu"` |
@@ -444,6 +444,18 @@ Perpindahan state:
 **Permainan baru** = muat level pertama dari `get_level_files()` dan buat `Ball` baru di `level.ball_start` (nyawa `START_LIVES`, skor 0). "Ulangi" dan "Mulai" melakukan hal yang sama.
 
 Sebelum masuk `"game_over"` atau `"win"`, panggil `save.update_high_score(ball.score)`; hasilnya dipakai untuk `new_record` di `WinScreen`.
+
+Suara dan musik yang diputar `Game` (selain kejadian dari `ball.pop_events()`):
+
+| Saat | Panggil |
+|---|---|
+| Permainan baru dimulai (dari `"menu"` atau `"retry"`) | `audio.play_music()` |
+| Level selesai | `audio.play_sound("exit")` |
+| Masuk `"game_over"` | `audio.stop_music()`, lalu `audio.play_sound("game_over")` |
+| Masuk `"win"` | `audio.stop_music()`, lalu `audio.play_sound("win")` |
+| Dari `"paused"` kembali ke `"menu"` | `audio.stop_music()` |
+
+Pause **tidak** menghentikan musik.
 
 Urutan dalam satu frame saat `"playing"`:
 
@@ -493,7 +505,8 @@ Satu karakter = satu petak berukuran `TILE_SIZE` piksel.
 
 Aturan peta yang valid:
 - Semua baris sama panjang.
-- Tepi kiri, kanan, dan bawah berupa `#`.
+- Tepi kiri dan kanan berupa `#`.
+- Baris paling bawah hanya berisi `#` atau kosong (`.`/spasi). Petak kosong di baris ini adalah **lubang**: bola yang jatuh lewat lubang kena damage (§5).
 - Tepat satu `B` dan tepat satu `X`.
 - Minimal satu `o`.
 - Nama file: `level_01.txt`, `level_02.txt`, dan seterusnya.
@@ -507,8 +520,10 @@ Contoh:
 #.....####.........#
 #.B..........C..o.X#
 #####..^^..#########
-####################
+#####..#############
 ```
+
+Di contoh ini, kolom 5–6 adalah lubang yang tembus sampai bawah peta.
 
 ## 11. Aset
 
@@ -557,7 +572,7 @@ Aset harus buatan sendiri atau berlisensi bebas (misalnya CC0). Catat sumbernya 
 ## 14. Alur bug
 
 1. QA menemukan bug lalu membuat **Issue** memakai template *Laporan Bug*.
-2. QA memberi label `bug`, label kelompok (`tim:core`, `tim:objek`, `tim:level`, `tim:ui`, `tim:aset`), dan prioritas (`prioritas:tinggi` / `sedang` / `rendah`).
+2. QA memberi label `bug`, label kelompok (`tim:koordinator`, `tim:aset`, `tim:core`, `tim:objek`, `tim:level`, `tim:ui`, `tim:qa`), dan prioritas (`prioritas:tinggi` / `sedang` / `rendah`).
 3. Kelompok pemilik memperbaiki di branch `fix/...`; PR menulis `Closes #<nomor>`.
 4. QA menguji ulang (*retest*) di `dev`. Kalau masih gagal, Issue dibuka lagi dan dikembalikan ke kelompok.
 5. Lolos retest: Issue ditutup.
@@ -596,3 +611,4 @@ pytest              # menjalankan semua test
 | 1.0 | 2026-11-28 | Versi awal |
 | 1.1 | 2026-11-28 | §5, §9.3, §9.5, §9.8: pintu keluar hanya berlaku selama bola menyentuhnya (`Game` mereset `reached_exit` setiap frame); suara `exit` diputar `Game` saat level selesai, bukan lewat `emit()`. §5, §9.8: tabel perpindahan state; "Ulangi" = permainan baru dari level 1. §7: `CLAUDE.md`, `.cursor/`, `assets/CREDITS.md`, serta `AGENTS.md`/`CLAUDE.md` di tiap folder masuk struktur dan tabel kepemilikan |
 | 1.2 | 2026-11-28 | §9.3: `reset_for_level()` juga mengembalikan `jump_boost_timer = 0`, supaya efek lompat tinggi tidak terbawa ke level berikutnya (temuan Tim Aset & Dokumen saat membuat UML) |
+| 1.3 | 2026-11-29 | §5, §10: baris paling bawah peta boleh punya lubang, supaya aturan "jatuh ke bawah peta" bisa terjadi. §5, §9.7, §9.8: Esc saat pause = Lanjut (`"resume"`). §9.8: tabel suara dan musik yang diputar `Game` (`game_over`, `win`, `play_music()`, `stop_music()`). §7: nama folder root `game-bounce-ball/`. §14: label `tim:koordinator` dan `tim:qa` |

@@ -2,6 +2,8 @@
 
 Setiap anggota **wajib membaca** dua hal sebelum mulai: `docs/PRD.md` dan file instruksi kelompoknya sendiri.
 
+Baru pakai Git? Baca [GIT.md](GIT.md): cara clone, pull, membuat branch sesuai kelompok, push, dan membuat Pull Request ke `dev`.
+
 ## Urutan estafet
 
 | Urutan | Kelompok | Orang | Instruksi | Mulai setelah |

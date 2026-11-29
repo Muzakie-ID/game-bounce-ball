@@ -42,7 +42,8 @@ Posisi piksel = `kolom * TILE_SIZE`, `baris * TILE_SIZE`.
 ## Aturan validasi peta (wajib dicek di `load()`)
 
 - Semua baris sama panjang.
-- Tepi kiri, kanan, dan bawah berupa `#`.
+- Tepi kiri dan kanan berupa `#`.
+- Baris paling bawah hanya berisi `#` atau kosong (`.`/spasi). Petak kosong di baris ini adalah lubang tempat bola bisa jatuh.
 - Tepat satu `B`, tepat satu `X`, minimal satu `o`.
 - Simbol tidak dikenal -> `ValueError` yang menyebut baris dan kolomnya.
 

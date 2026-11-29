@@ -35,7 +35,7 @@ Class UI bisa **dibuat lebih awal** karena kontraknya tidak bergantung pada kelo
 
 ### Class UI
 - [ ] `MainMenu`: pilihan Mulai dan Keluar, navigasi ↑/↓ dan Enter, tampilkan high score.
-- [ ] `PauseMenu`: Lanjut dan Ke Menu.
+- [ ] `PauseMenu`: Lanjut dan Ke Menu; tombol Esc juga berarti Lanjut (`"resume"`).
 - [ ] `HUD`: nyawa, skor, cincin `diambil/total`, nomor level.
 - [ ] `GameOverScreen`: skor, high score, pilihan Ulangi dan Ke Menu (Ulangi = permainan baru dari level 1, PRD §9.8).
 - [ ] `WinScreen`: skor, high score, tulisan "Rekor baru!" kalau `new_record`.

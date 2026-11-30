@@ -40,11 +40,26 @@ class Enemy(GameObject):
 
     def update(self, dt: float) -> None:
         """Gerak kiri-kanan, berbalik setelah menempuh `distance` dari posisi awal."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        # Geser posisi presisi: kecepatan x waktu x arah (1 = kanan, -1 = kiri).
+        self.pos_x += self.direction * self.speed * dt
+
+        # Jarak dari posisi awal. Nilainya 0 sampai `distance`.
+        jarak = self.pos_x - self.start_x
+        if jarak >= self.distance:
+            # Sudah sampai ujung kanan: tahan di ujung, lalu berbalik ke kiri.
+            self.pos_x = self.start_x + self.distance
+            self.direction = -1
+        elif jarak <= 0:
+            # Sudah kembali ke posisi awal: tahan di situ, lalu berbalik ke kanan.
+            self.pos_x = self.start_x
+            self.direction = 1
+
+        # Salin posisi presisi ke rect supaya musuh tergambar di tempat yang benar.
+        self.rect.x = round(self.pos_x)
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.take_damage()."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Bola yang menyentuh musuh kehilangan satu nyawa."""
+        ball.take_damage()
 
 
 class FlyingEnemy(Enemy):
@@ -54,4 +69,19 @@ class FlyingEnemy(Enemy):
 
     def update(self, dt: float) -> None:
         """Override: gerak naik-turun sejauh `distance`."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        # Di layar, sumbu y membesar ke BAWAH. Jadi bergerak ke atas = y dikurangi.
+        # direction 1 = naik (menjauhi posisi awal), -1 = turun (kembali).
+        self.pos_y -= self.direction * self.speed * dt
+
+        # Jarak naik dari posisi awal. Nilainya 0 sampai `distance`.
+        jarak = self.start_y - self.pos_y
+        if jarak >= self.distance:
+            # Sudah setinggi `distance`: tahan di puncak, lalu turun.
+            self.pos_y = self.start_y - self.distance
+            self.direction = -1
+        elif jarak <= 0:
+            # Sudah kembali ke posisi awal: tahan di situ, lalu naik lagi.
+            self.pos_y = self.start_y
+            self.direction = 1
+
+        self.rect.y = round(self.pos_y)

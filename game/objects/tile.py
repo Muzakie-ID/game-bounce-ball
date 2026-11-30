@@ -18,7 +18,7 @@ class Tile(GameObject):
 
     def __init__(self, x: float, y: float) -> None:
         """Buat Tile di posisi (x, y)."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
         """Tidak melakukan apa-apa: tabrakan Tile ditangani move_and_collide()."""

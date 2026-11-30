@@ -18,7 +18,12 @@ class PowerUp(GameObject):
 
     def __init__(self, x: float, y: float, kind: str) -> None:
         """Buat PowerUp di posisi (x, y)."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        # Simpan jenis power-up: "jump" atau "life"
+        self.kind = kind
+        # Nama gambar harus diisi SEBELUM super().__init__(),
+        # karena load_image di GameObject membaca image_name saat objek dibuat.
+        self.image_name = "powerup_" + kind
+        super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
         """ball.apply_powerup(self.kind), lalu self.active = False."""

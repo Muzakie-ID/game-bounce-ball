@@ -18,7 +18,7 @@ class Ring(GameObject):
 
     def __init__(self, x: float, y: float) -> None:
         """Buat Ring di posisi (x, y)."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
         """ball.collect_ring(), lalu self.active = False."""

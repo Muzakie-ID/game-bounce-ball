@@ -21,5 +21,5 @@ class Spike(GameObject):
         super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.take_damage()."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Kurangi nyawa bola melalui method Ball.take_damage()."""
+        ball.take_damage()

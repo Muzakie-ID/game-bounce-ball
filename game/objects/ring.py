@@ -21,5 +21,6 @@ class Ring(GameObject):
         super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.collect_ring(), lalu self.active = False."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Tambah skor bola dan tandai cincin ini tidak aktif."""
+        ball.collect_ring()
+        self.active = False

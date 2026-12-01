@@ -1,76 +1,71 @@
 """Class Game: game loop dan perpindahan state (PRD §9.8). Milik Core & Physics.
 
-TAHAP 1 (sekarang): window, game loop 60 FPS, bola, dan level uji sementara.
-TAHAP 2 (integrasi, nanti): Level asli, Camera asli, menu, pause, HUD,
-AudioManager, SaveManager, dan perpindahan state sesuai PRD §9.8.
+TAHAP 1 (selesai): window, game loop 60 FPS, bola.
+TAHAP 2a (sekarang): peta asli dari Level, Camera, semua objek, dan pindah level.
+TAHAP 2b (nanti, setelah Tim UI selesai): menu, pause, HUD, layar Game Over/Menang,
+AudioManager, SaveManager, dan perpindahan state lengkap sesuai PRD §9.8.
+Bagian yang masih sementara diberi tanda SEMENTARA.
 """
 from __future__ import annotations
 
 import pygame
 
-from game.config import COLOR_BG, COLOR_TILE, FPS, SCREEN_HEIGHT, SCREEN_WIDTH, TILE_SIZE, TITLE
+from game.config import COLOR_BG, FPS, SCREEN_HEIGHT, SCREEN_WIDTH, TITLE
 from game.core.ball import Ball
-from game.core.game_object import GameObject
 from game.core.physics import move_and_collide
-
-
-class KameraSementara:
-    """SEMENTARA: ganti dengan Camera asli dari game.level setelah kelompok Level selesai.
-
-    Kamera ini tidak menggeser apa pun: rect digambar di posisi aslinya.
-    """
-
-    def apply(self, rect: pygame.Rect) -> pygame.Rect:
-        """Kembalikan salinan rect tanpa digeser."""
-        return rect.copy()
-
-
-def buat_level_uji() -> list[GameObject]:
-    """SEMENTARA: lantai, dinding, pijakan, dan atap untuk mencoba bola.
-
-    Hapus setelah Level asli (game.level) tersedia.
-    """
-    tiles = []
-    lantai_y = SCREEN_HEIGHT - TILE_SIZE
-    jumlah_kolom = SCREEN_WIDTH // TILE_SIZE
-
-    for kolom in range(jumlah_kolom):
-        # Lubang di kolom 12 dan 13 untuk mencoba jatuh dan kehilangan nyawa.
-        if kolom == 12 or kolom == 13:
-            continue
-        tiles.append(GameObject(kolom * TILE_SIZE, lantai_y))
-
-    # Dinding kiri dan kanan setinggi 3 petak.
-    for baris in range(1, 4):
-        tiles.append(GameObject(0, lantai_y - baris * TILE_SIZE))
-        tiles.append(GameObject((jumlah_kolom - 1) * TILE_SIZE, lantai_y - baris * TILE_SIZE))
-
-    # Pijakan melayang dan satu balok atap untuk mencoba kepala terbentur.
-    for kolom in range(5, 9):
-        tiles.append(GameObject(kolom * TILE_SIZE, lantai_y - 3 * TILE_SIZE))
-    tiles.append(GameObject(16 * TILE_SIZE, lantai_y - 3 * TILE_SIZE))
-
-    for tile in tiles:
-        tile.color = COLOR_TILE
-    return tiles
+from game.level import Camera, Level, get_level_files
 
 
 class Game:
-    """Mengatur seluruh game: membuka layar, menjalankan loop, dan menggambar."""
+    """Mengatur seluruh game: membuka layar, menjalankan loop, memuat level, dan menggambar."""
 
     def __init__(self) -> None:
-        """Nyalakan pygame, buat layar, jam, bola, dan level uji sementara."""
+        """Nyalakan pygame, buat layar dan jam, lalu mulai permainan baru."""
         pygame.init()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption(TITLE)
         self.clock = pygame.time.Clock()
         self.running = True
 
-        self.start = (2 * TILE_SIZE, SCREEN_HEIGHT - 3 * TILE_SIZE)
-        self.ball = Ball(self.start[0], self.start[1])
-        self.tiles = buat_level_uji()  # SEMENTARA: ganti dengan Level(...).tiles
-        self.camera = KameraSementara()  # SEMENTARA: ganti dengan Camera(...)
+        # Daftar file peta: level_01.txt, level_02.txt, dst. (urut nama)
+        self.level_files = get_level_files()
+        self.level_index = 0
+        self.level = None
+        self.camera = None
+        self.ball = None
 
+        # SEMENTARA: menu belum ada, jadi game langsung masuk "playing".
+        self.state = "playing"
+        self.new_game()
+
+    # ------------------------------------------------------------------
+    # Mengatur level
+    # ------------------------------------------------------------------
+    def new_game(self) -> None:
+        """Permainan baru (PRD §9.8): level pertama dan Ball baru (nyawa penuh, skor 0)."""
+        self.load_level(0)
+        start_x, start_y = self.level.ball_start
+        self.ball = Ball(start_x, start_y)
+
+    def load_level(self, index: int) -> None:
+        """Muat level ke-`index` dari daftar file, lalu buat kamera seukuran peta."""
+        self.level_index = index
+        self.level = Level(self.level_files[index])
+        self.camera = Camera(self.level.width, self.level.height)
+
+    def next_level(self) -> None:
+        """Pindah ke level berikutnya, atau menang kalau sudah level terakhir."""
+        if self.level_index + 1 < len(self.level_files):
+            self.load_level(self.level_index + 1)
+            # Nyawa dan skor tetap; posisi, cincin, dan power-up direset (PRD §9.3).
+            self.ball.reset_for_level(self.level.ball_start)
+        else:
+            # SEMENTARA: layar Menang belum ada, jadi langsung mulai permainan baru.
+            self.new_game()
+
+    # ------------------------------------------------------------------
+    # Game loop
+    # ------------------------------------------------------------------
     def run(self) -> None:
         """Jalankan loop utama sampai jendela ditutup."""
         while self.running:
@@ -81,38 +76,71 @@ class Game:
             dt = min(dt, 3 / FPS)
 
             self.handle_events()
-            self.update(dt)
+            if self.state == "playing":
+                self.update(dt)
             self.draw()
 
         pygame.quit()
 
     def handle_events(self) -> None:
-        """Tangani event dari pygame (sementara hanya tombol tutup jendela)."""
+        """Langkah 1: tangani event dari pygame."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            # SEMENTARA: Esc -> "paused" menunggu PauseMenu dari Tim UI.
 
     def update(self, dt: float) -> None:
-        """Perbarui satu frame, mengikuti urutan PRD §9.8 yang sudah bisa dikerjakan."""
-        self.ball.handle_input(pygame.key.get_pressed())
-        self.ball.update(dt)
-        move_and_collide(self.ball, self.tiles, dt)
+        """Perbarui satu frame saat "playing", mengikuti urutan PRD §9.8."""
+        ball = self.ball
+        level = self.level
 
-        # Jatuh ke bawah layar = kena damage (PRD §5).
-        if self.ball.rect.top > SCREEN_HEIGHT:
-            self.ball.take_damage()
+        # 2-4. Input, gravitasi, lalu gerak dan tabrakan dengan tile
+        ball.handle_input(pygame.key.get_pressed())
+        ball.update(dt)
+        move_and_collide(ball, level.tiles, dt)
 
-        # SEMENTARA: suara belum ada, jadi kejadian hanya dibuang.
-        self.ball.pop_events()
+        # 5. Objek bergerak (musuh mondar-mandir, dst.)
+        level.update(dt)
 
-        # SEMENTARA: menu Game Over belum ada, jadi langsung mulai ulang.
-        if self.ball.is_dead:
-            self.ball = Ball(self.start[0], self.start[1])
+        # 6. Pintu keluar hanya berlaku selama bola sedang menyentuhnya
+        ball.reached_exit = False
+
+        # 7. Tabrakan dengan objek: setiap objek punya on_collide() sendiri (polimorfisme)
+        for game_object in level.objects:
+            if game_object.active and game_object.rect.colliderect(ball.rect):
+                game_object.on_collide(ball)
+                if ball.is_dead:
+                    break
+
+        # 8. Jatuh lewat lubang di dasar peta = kena damage (PRD §5)
+        if ball.rect.top > level.height:
+            ball.take_damage()
+
+        # 9. SEMENTARA: AudioManager belum ada, jadi kejadian suara hanya dibuang.
+        ball.pop_events()
+
+        # 10. Kamera mengikuti bola
+        self.camera.update(ball.rect)
+
+        # 11. Kalah atau level selesai
+        if ball.is_dead:
+            # SEMENTARA: layar Game Over belum ada, jadi langsung mulai permainan baru.
+            self.new_game()
+        elif level.is_complete(ball):
+            # SEMENTARA: suara "exit" diputar di sini setelah AudioManager ada.
+            self.next_level()
 
     def draw(self) -> None:
-        """Gambar latar, tile, dan bola, lalu tampilkan ke layar."""
+        """Langkah 12: gambar latar, level, dan bola, lalu tampilkan ke layar."""
         self.screen.fill(COLOR_BG)
-        for tile in self.tiles:
-            tile.draw(self.screen, self.camera)
+        self.level.draw(self.screen, self.camera)
         self.ball.draw(self.screen, self.camera)
+
+        # SEMENTARA: HUD belum ada, jadi info ditampilkan di judul jendela.
+        pygame.display.set_caption(
+            f"{TITLE} | Level {self.level_index + 1}"
+            f" | Nyawa {self.ball.lives}"
+            f" | Skor {self.ball.score}"
+            f" | Cincin {self.ball.rings_collected}/{self.level.total_rings}"
+        )
         pygame.display.flip()

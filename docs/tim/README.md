@@ -8,13 +8,13 @@ Baru pakai Git? Baca [GIT.md](GIT.md): cara clone, pull, membuat branch sesuai k
 
 | Urutan | Kelompok | Orang | Instruksi | Mulai setelah |
 |---|---|---|---|---|
-| 1 | Koordinator | 2 | [01-koordinator.md](01-koordinator.md) | Langsung |
+| 1 | Koordinator | 1 | [01-koordinator.md](01-koordinator.md) | Langsung |
 | 2 | Aset & Dokumen | 3 | [02-aset-dokumen.md](02-aset-dokumen.md) | Repo siap |
 | 3 | Core & Physics | 4 | [03-core-physics.md](03-core-physics.md) | UML disetujui |
 | 4a | Objek & Rintangan | 4 | [04a-objek.md](04a-objek.md) | Core di `dev` |
 | 4b | Level & Kamera | 4 | [04b-level-kamera.md](04b-level-kamera.md) | Core di `dev` |
 | 5 | UI, Audio & Save | 4 | [05-ui-audio-save.md](05-ui-audio-save.md) | 4a dan 4b di `dev` |
-| 6 | QA & Testing | 4 | [06-qa.md](06-qa.md) | UI tersambung |
+| 6 | QA & Testing | 5 | [06-qa.md](06-qa.md) | UI tersambung |
 | 7 | Rilis | Koordinator + Aset & Dokumen | — | QA menyetujui |
 | | **Total** | **25** | | |
 

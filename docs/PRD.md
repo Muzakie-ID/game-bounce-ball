@@ -168,13 +168,13 @@ Selain itu, setiap folder kelompok (`assets/`, `docs/`, `game/core/`, `game/obje
 
 | Kelompok | Jumlah | Boleh mengubah |
 |---|---|---|
-| 1 · Koordinator | 2 | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`, `AGENTS.md` dan `CLAUDE.md` di semua folder |
+| 1 · Koordinator | 1 | `main.py`, `requirements.txt`, `AGENTS.md`, `CLAUDE.md`, `.github/`, `.cursor/`, `game/__init__.py`, `docs/PRD.md`, `docs/tim/`, `AGENTS.md` dan `CLAUDE.md` di semua folder |
 | 2 · Aset & Dokumen | 3 | `assets/` (termasuk `CREDITS.md`), `docs/UML.md`, `docs/laporan/`, `README.md` |
 | 3 · Core & Physics | 4 | `game/config.py`, `game/game.py`, `game/core/` |
 | 4a · Objek & Rintangan | 4 | `game/objects/` |
 | 4b · Level & Kamera | 4 | `game/level/` |
 | 5 · UI, Audio & Save | 4 | `game/ui/` |
-| 6 · QA & Testing | 4 | `tests/` |
+| 6 · QA & Testing | 5 | `tests/` |
 
 **Aturan:** setiap kelompok **hanya** mengubah file miliknya. Butuh perubahan di file kelompok lain? Buat **GitHub Issue** dengan label kelompok tersebut.
 
@@ -612,3 +612,4 @@ pytest              # menjalankan semua test
 | 1.1 | 2026-11-28 | §5, §9.3, §9.5, §9.8: pintu keluar hanya berlaku selama bola menyentuhnya (`Game` mereset `reached_exit` setiap frame); suara `exit` diputar `Game` saat level selesai, bukan lewat `emit()`. §5, §9.8: tabel perpindahan state; "Ulangi" = permainan baru dari level 1. §7: `CLAUDE.md`, `.cursor/`, `assets/CREDITS.md`, serta `AGENTS.md`/`CLAUDE.md` di tiap folder masuk struktur dan tabel kepemilikan |
 | 1.2 | 2026-11-28 | §9.3: `reset_for_level()` juga mengembalikan `jump_boost_timer = 0`, supaya efek lompat tinggi tidak terbawa ke level berikutnya (temuan Tim Aset & Dokumen saat membuat UML) |
 | 1.3 | 2026-11-29 | §5, §10: baris paling bawah peta boleh punya lubang, supaya aturan "jatuh ke bawah peta" bisa terjadi. §5, §9.7, §9.8: Esc saat pause = Lanjut (`"resume"`). §9.8: tabel suara dan musik yang diputar `Game` (`game_over`, `win`, `play_music()`, `stop_music()`). §7: nama folder root `game-bounce-ball/`. §14: label `tim:koordinator` dan `tim:qa` |
+| 1.4 | 2026-12-01 | §7: jumlah anggota disesuaikan dengan sheet pembagian tugas: Koordinator 1 orang, QA & Testing 5 orang (total tetap 25). Instruksi Koordinator dan QA di `docs/tim/` ikut disesuaikan |

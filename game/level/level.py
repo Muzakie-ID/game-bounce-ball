@@ -1,8 +1,6 @@
 """Class Level dan get_level_files (PRD §9.6, §10). Milik Level & Kamera."""
 from __future__ import annotations
 
-import glob
-import os
 from typing import TYPE_CHECKING
 
 import pygame
@@ -28,27 +26,17 @@ class Level:
 
     def update(self, dt: float) -> None:
         """Update semua objek yang active."""
-        for obj in self.objects:
-            if obj.active:
-                obj.update(dt)
+        raise NotImplementedError("Dikerjakan kelompok Level & Kamera")
 
     def draw(self, surface: pygame.Surface, camera: "Camera") -> None:
         """Gambar tiles lalu objects."""
-        for tile in self.tiles:
-            tile.draw(surface, camera)
-        for obj in self.objects:
-            obj.draw(surface, camera)
+        raise NotImplementedError("Dikerjakan kelompok Level & Kamera")
 
     def is_complete(self, ball: "Ball") -> bool:
         """True kalau ball.reached_exit dan ball.rings_collected >= self.total_rings."""
-        return (
-            ball.reached_exit
-            and ball.rings_collected >= self.total_rings
-        )
+        raise NotImplementedError("Dikerjakan kelompok Level & Kamera")
 
 
 def get_level_files() -> list[str]:
     """Semua game/level/maps/level_*.txt, diurutkan nama."""
-    maps_directory = os.path.join(os.path.dirname(__file__), "maps")
-    pattern = os.path.join(maps_directory, "level_*.txt")
-    return sorted(glob.glob(pattern))
+    raise NotImplementedError("Dikerjakan kelompok Level & Kamera")

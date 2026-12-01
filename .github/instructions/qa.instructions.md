@@ -6,7 +6,7 @@ applyTo: "tests/**"
 
 # AGENTS.md — Folder Tests (QA)
 
-Folder ini milik **Kelompok 6 · QA & Testing (4 orang)**. Baca juga `AGENTS.md` di root dan `docs/tim/06-qa.md`.
+Folder ini milik **Kelompok 6 · QA & Testing (5 orang)**. Baca juga `AGENTS.md` di root dan `docs/tim/06-qa.md`.
 
 ## Cakupan
 

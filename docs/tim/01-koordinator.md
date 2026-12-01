@@ -1,4 +1,4 @@
-# Kelompok 1 · Koordinator (2 orang)
+# Kelompok 1 · Koordinator (1 orang)
 
 **Peran:** menjaga semua kelompok tetap di jalur. Koordinator memegang repo, menggabungkan kode, dan menjadi satu-satunya pihak yang boleh mengubah PRD.
 
@@ -14,12 +14,16 @@
 
 Sekali di awal proyek, Koordinator juga membuat **kerangka** file di semua folder (lihat checklist). Setelah itu, folder kelompok lain bukan milikmu lagi.
 
-## Pembagian dalam kelompok (saran)
+## Fokus kerja
 
-| Orang | Fokus |
+Koordinator dipegang **1 orang** yang mengerjakan dua peran sekaligus:
+
+| Peran | Fokus |
 |---|---|
-| A | Admin repo: branch, proteksi, label, review & merge Pull Request |
-| B | Integrasi & progres: rapat, papan progres, menjaga PRD, membantu kelompok yang macet |
+| Admin repo | Branch, proteksi, label, review & merge Pull Request |
+| Integrasi & progres | Rapat, papan progres, menjaga PRD, membantu kelompok yang macet |
+
+Supaya tidak kewalahan, libatkan **ketua tiap kelompok**: mereka memantau progres dan review di kelompoknya, lalu melapor ke Koordinator.
 
 ## Checklist tugas
 

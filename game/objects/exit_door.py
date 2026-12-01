@@ -22,5 +22,7 @@ class ExitDoor(GameObject):
         super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.reached_exit = True (tanpa emit; Game mereset nilainya setiap frame)."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Tandai bola sedang menyentuh pintu keluar."""
+        # Pengecualian kontrak PRD §9.5: langsung ubah reached_exit tanpa memanggil emit("exit").
+        # Game mereset reached_exit setiap frame dan memutar suara exit saat level selesai.
+        ball.reached_exit = True

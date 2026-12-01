@@ -26,5 +26,6 @@ class PowerUp(GameObject):
         super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
-        """ball.apply_powerup(self.kind), lalu self.active = False."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        """Beri efek power-up ke bola, lalu nonaktifkan power-up ini."""
+        ball.apply_powerup(self.kind)
+        self.active = False

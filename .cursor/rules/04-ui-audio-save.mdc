@@ -24,7 +24,7 @@ class MainMenu:
     def handle_event(self, event) -> str | None     # "start" | "quit" | None
     def draw(self, surface, high_score: int) -> None
 class PauseMenu:
-    def handle_event(self, event) -> str | None     # "resume" | "menu" | None
+    def handle_event(self, event) -> str | None     # "resume" (Lanjut atau Esc) | "menu" | None
     def draw(self, surface) -> None
 
 # hud.py
@@ -58,11 +58,11 @@ class SaveManager:
 
 ## Catatan teknis
 
-- Menu dikendalikan keyboard: ↑/↓ memilih, Enter menjalankan. `handle_event()` hanya **mengembalikan string**; yang memindahkan state adalah `Game` (milik Core).
+- Menu dikendalikan keyboard: ↑/↓ memilih, Enter menjalankan. Di `PauseMenu`, tombol Esc juga mengembalikan `"resume"`. `handle_event()` hanya **mengembalikan string**; yang memindahkan state adalah `Game` (milik Core).
 - Font: `pygame.font.Font(None, ukuran)`. Tidak perlu file font.
 - Ukuran dan warna diambil dari `config.py` (`SCREEN_WIDTH`, `SCREEN_HEIGHT`, `COLOR_TEXT`, dll.).
 - `AudioManager` memakai `load_sound()` dari `game.core.assets` dan menyimpan suara yang sudah dimuat di dict supaya tidak dimuat ulang. Kalau mixer gagal diinisialisasi, semua method diam saja.
-- Nama suara sama dengan nama kejadian dari `Ball.emit()`: `jump`, `hurt`, `ring`, `checkpoint`, `powerup`, plus `exit` (diputar `Game` saat level selesai), `game_over`, `win`, dan musik `music`.
+- Nama suara sama dengan nama kejadian dari `Ball.emit()`: `jump`, `hurt`, `ring`, `checkpoint`, `powerup`, plus `exit` (diputar `Game` saat level selesai), `game_over`, `win`, dan musik `music`. Kapan `Game` memutar `game_over`, `win`, `play_music()`, dan `stop_music()` ada di tabel suara PRD §9.8.
 - `SaveManager` hanya memakai modul `json` dan `os`.
 - HUD hanya **membaca** atribut bola. Jangan pernah mengubah bola dari UI.
 

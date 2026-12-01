@@ -1,2 +1,7 @@
-pygame==2.6.1
+# Dependensi game Bounce Ball.
+# Catatan: wheel pygame resmi berhenti di Python 3.13.
+# Untuk Python 3.14+ dipakai pygame-ce (fork komunitas yang kompatibel,
+# di kode tetap di-import sebagai "pygame").
+pygame==2.6.1; python_version < "3.14"
+pygame-ce>=2.5.6; python_version >= "3.14"
 pytest==8.3.3

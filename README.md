@@ -10,6 +10,7 @@ Game platformer 2D ala Bounce, dibuat dengan **Python + Pygame** oleh 25 mahasis
 |---|---|
 | Semua anggota | [`docs/PRD.md`](docs/PRD.md): fitur, kontrak class, aturan Git |
 | Anggota kelompok | [`docs/tim/`](docs/tim/): instruksi kelompokmu dan urutan estafet |
+| Baru pakai Git | [`docs/tim/GIT.md`](docs/tim/GIT.md): clone, pull, branch, push, Pull Request |
 | Pengguna AI | [`AGENTS.md`](AGENTS.md): aturan yang wajib diikuti AI |
 
 ## Menjalankan

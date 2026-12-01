@@ -27,8 +27,8 @@ Slide presentasi dikerjakan bertiga di akhir.
 ## Checklist tugas
 
 ### Urutan 2 — UML (prioritas utama)
-- [ ] Ubah kontrak PRD §9 menjadi diagram Mermaid `classDiagram` di `docs/UML.md`.
-- [ ] Tunjukkan semua relasi inheritance dan composition.
+- [x] Ubah kontrak PRD §9 menjadi diagram Mermaid `classDiagram` di `docs/UML.md`.
+- [x] Tunjukkan semua relasi inheritance dan composition.
 - [ ] Minta persetujuan Koordinator dan ketua setiap kelompok (komentar "Setuju" di Pull Request).
 
 ### Aset (bisa langsung jalan, tidak menunggu siapa pun)

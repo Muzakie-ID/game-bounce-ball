@@ -28,5 +28,5 @@ labels: bug
 - OS:
 
 ## Label yang harus dipasang
-- [ ] Kelompok: `tim:core` / `tim:objek` / `tim:level` / `tim:ui` / `tim:aset`
+- [ ] Kelompok: `tim:koordinator` / `tim:aset` / `tim:core` / `tim:objek` / `tim:level` / `tim:ui` / `tim:qa`
 - [ ] Prioritas: `prioritas:tinggi` / `prioritas:sedang` / `prioritas:rendah`

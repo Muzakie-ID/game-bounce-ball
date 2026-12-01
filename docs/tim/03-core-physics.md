@@ -34,17 +34,18 @@ Kamu ada di **jalur paling kritis**. Fokus selesaikan target serah terima dulu s
 ## Checklist tugas
 
 ### Target serah terima (kerjakan dulu)
-- [ ] `config.py` berisi semua konstanta PRD §8.
-- [ ] `load_image()` dan `load_sound()`: file tidak ada → `None`, tidak error.
-- [ ] `GameObject`: `rect`, `image`, `active`, `update()`, `draw()` (gambar atau kotak warna), `on_collide()`.
-- [ ] `Ball`: semua atribut dan method kontrak.
-- [ ] `move_and_collide()`: bola mendarat di lantai, tidak tembus dinding, kepala menabrak atap.
-- [ ] `Game`: window terbuka, loop 60 FPS, level uji sementara berupa lantai, bola bisa gerak dan lompat.
-- [ ] Merge ke `dev` dan umumkan ke Koordinator.
+- [x] `config.py` berisi semua konstanta PRD §8.
+- [x] `load_image()` dan `load_sound()`: file tidak ada → `None`, tidak error.
+- [x] `GameObject`: `rect`, `image`, `active`, `update()`, `draw()` (gambar atau kotak warna), `on_collide()`.
+- [x] `Ball`: semua atribut dan method kontrak.
+- [x] `move_and_collide()`: bola mendarat di lantai, tidak tembus dinding, kepala menabrak atap.
+- [x] `Game`: window terbuka, loop 60 FPS, level uji sementara berupa lantai, bola bisa gerak dan lompat.
+- [x] Merge ke `dev` dan umumkan ke Koordinator.
 
 ### Setelah serah terima
 - [ ] Ganti level uji dengan `Level` asli begitu kelompok Level siap.
 - [ ] Ikuti urutan frame PRD §9.8: panggil `on_collide()` semua objek, cek jatuh dari peta, kirim kejadian ke `AudioManager`.
+- [ ] Putar suara `exit`, `game_over`, `win`, serta `play_music()`/`stop_music()` sesuai tabel suara PRD §9.8.
 - [ ] Atur state: `menu`, `playing`, `paused`, `game_over`, `win`, dan perpindahan level memakai `get_level_files()`, sesuai tabel perpindahan state PRD §9.8.
 - [ ] Saat integrasi, bekerja bersama Koordinator dan kelompok UI untuk menyambungkan menu, HUD, dan layar.
 - [ ] Perbaiki bug berlabel `tim:core`.

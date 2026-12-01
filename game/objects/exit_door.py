@@ -18,7 +18,8 @@ class ExitDoor(GameObject):
 
     def __init__(self, x: float, y: float) -> None:
         """Buat ExitDoor di posisi (x, y)."""
-        raise NotImplementedError("Dikerjakan kelompok Objek & Rintangan")
+        # Panggil konstruktor induk (GameObject) supaya rect, image, dan active siap.
+        super().__init__(x, y)
 
     def on_collide(self, ball: "Ball") -> None:
         """ball.reached_exit = True (tanpa emit; Game mereset nilainya setiap frame)."""

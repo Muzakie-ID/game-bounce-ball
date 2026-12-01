@@ -35,14 +35,14 @@ docs/           PRD, UML, instruksi kelompok, laporan
 
 ## Anggota
 
-Nomor kelompok mengikuti PRD §7. Ketua dipilih oleh tiap kelompok.
+Total 25 anggota. Nomor kelompok mengikuti PRD §7. Ketua dipilih oleh tiap kelompok.
 
 | Kelompok | Folder | Anggota | Ketua |
 |---|---|---|---|
-| 1 · Koordinator (2) | repo, PRD, `docs/tim/` | *(belum diisi)* | |
+| 1 · Koordinator (1) | repo, PRD, `docs/tim/` | Muhammad Adib Muzakki | |
 | 2 · Aset & Dokumen (3) | `assets/`, `docs/` | Vincensius Dimas Mahardhika<br>Kezya Rania Lathifunnisa<br>Ardhy Muhammad Siddiq Tjindarbumi | |
-| 3 · Core & Physics (4) | `game/core/` | *(belum diisi)* | |
+| 3 · Core & Physics (4) | `game/core/` | Aisya Luthfia Noor<br>Taqiyyan Rizal Ar Rusyda<br>Zakiyyah Bintang Nur Fadhilah<br>Awan (Yusuf Candra Kurniawan) | |
 | 4a · Objek & Rintangan (4) | `game/objects/` | Mukhamad Santoso Wibowo<br>Ibrahim Widiarto Putro<br>Brava Freedom Attala Willsy<br>Bagus Dwi Ariawan | |
 | 4b · Level & Kamera (4) | `game/level/` | aliif muzakki<br>Ahmat Wijaya Kusuma<br>Amanda Fitri Muslimah Putri Lawira<br>Za'im Hasan | |
 | 5 · UI, Audio & Save (4) | `game/ui/` | Maximillian Putu Arthur Wiradyaraka<br>moch. farouk arnaz khumaidi<br>Afifah<br>Kevin Danendra | |
-| 6 · QA & Testing (4) | `tests/` | Muhammad Fida' Ihsan M.<br>Wijdan Raifu Basman<br>Muhammad Ilham Yusuf<br>Wildan Anas Purwanto | |
+| 6 · QA & Testing (5) | `tests/` | Muhammad Fida' Ihsan M.<br>Wijdan Raifu Basman<br>Muhammad Ilham Yusuf<br>Wildan Anas Purwanto<br>Aryasuta Brian Purnomo | |
